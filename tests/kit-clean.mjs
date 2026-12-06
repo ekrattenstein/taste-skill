@@ -2,8 +2,8 @@
 // The kit must pass its own checks. scripts/gate.mjs will not let a build end while consistency.mjs reports a FAIL or
 // assets/layout/check.mjs reports any finding, so every page the kit ships as a model (the hero demos, the starter and
 // the moments in a page) is checked the way the gate checks a builder's page: node
-// skills/taste-skill/scripts/consistency.mjs --quick --widths 1440,390 --json, then node
-// skills/taste-skill/assets/layout/check.mjs --sizes 1440x900,390x844 --json, one page at a time, each in its own
+// skills/design-taste-frontend/scripts/consistency.mjs --quick --widths 1440,390 --json, then node
+// skills/design-taste-frontend/assets/layout/check.mjs --sizes 1440x900,390x844 --json, one page at a time, each in its own
 // headless Chrome (each script starts it with its own profile and stops it by its PID). It prints the FAIL ids of each
 // page (a layout finding as "layout <rule>") and exits 1 when any page has one, 2 when a page could not be checked.
 //
@@ -34,7 +34,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILL = join(ROOT, 'skills', 'taste-skill');
+const SKILL = join(ROOT, 'skills', 'design-taste-frontend');
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf('--' + n); return i < 0 ? d : argv[i + 1]; };
 const CHECK = opt('check', join(SKILL, 'scripts', 'consistency.mjs'));

@@ -56,8 +56,8 @@ for (const rel of ['.claude-plugin/marketplace.json', '.codex-plugin/plugin.json
 }
 
 // the default skill's data files
-const lib = join(SKILLS, 'taste-skill', 'library');
-if (existsSync(lib)) for (const f of readdirSync(lib)) if (f.endsWith('.json')) { try { JSON.parse(readFileSync(join(lib, f), 'utf8')); } catch (e) { fail(`skills/taste-skill/library/${f}`, 'invalid JSON: ' + e.message); } }
+const lib = join(SKILLS, 'design-taste-frontend', 'library');
+if (existsSync(lib)) for (const f of readdirSync(lib)) if (f.endsWith('.json')) { try { JSON.parse(readFileSync(join(lib, f), 'utf8')); } catch (e) { fail(`skills/design-taste-frontend/library/${f}`, 'invalid JSON: ' + e.message); } }
 
 if (errors.length) {
   console.error(`not ok - ${errors.length} problem(s):`);

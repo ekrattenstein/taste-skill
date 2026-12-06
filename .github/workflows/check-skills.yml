@@ -27,7 +27,7 @@ jobs:
               const p = path.join(d, e.name);
               return e.isDirectory() ? walk(p) : /\.(mjs|js)$/i.test(e.name) ? [p] : [];
             });
-            for (const f of [...walk("skills/taste-skill/scripts"), ...walk("skills/taste-skill/assets")]) {
+            for (const f of [...walk("skills/design-taste-frontend/scripts"), ...walk("skills/design-taste-frontend/assets")]) {
               execFileSync(process.execPath, ["--check", f], { stdio: "inherit" });
             }
           '
